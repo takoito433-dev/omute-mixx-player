@@ -2,6 +2,15 @@ name: Refresh Mail audio links and publish player
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "app.js"
+      - "index.html"
+      - "styles.css"
+      - "catalog.json"
+      - "scripts/refresh_mail_links.py"
+      - ".github/workflows/refresh-mail-links.yml"
   schedule:
     - cron: "11 */6 * * *"
 
