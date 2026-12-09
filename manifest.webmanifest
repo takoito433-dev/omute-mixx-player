@@ -1,0 +1,13 @@
+{
+  "name": "OMUTE.MIXX PLAYER",
+  "short_name": "OMUTE.MIXX",
+  "description": "Авторская музыка P. YARENKOV",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17191c",
+  "theme_color": "#17191c",
+  "icons": [
+    {"src":"./icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
