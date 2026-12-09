@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17191c">
+  <meta name="description" content="OMUTE.MIXX — музыка P. YARENKOV">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>OMUTE.MIXX PLAYER</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="OMUTE.MIXX">
+      <span>OMUTE.MI<span class="red">X</span><span class="red">X</span></span>
+      <i></i><small>P. YARENKOV</small>
+    </a>
+    <button id="installBtn" class="icon-button" hidden aria-label="Установить приложение">＋</button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">YOUR MUSIC. YOUR WORLD.</p>
+      <h1>Музыка<br><em>для души.</em></h1>
+      <p class="muted">Авторские песни P. YARENKOV</p>
+    </section>
+
+    <section class="search-wrap">
+      <span aria-hidden="true">⌕</span>
+      <input id="search" type="search" placeholder="Найти песню или исполнителя" autocomplete="off">
+    </section>
+
+    <section class="section-head">
+      <div><p class="eyebrow">LIBRARY</p><h2>Все песни</h2></div>
+      <span id="trackCount" class="count">0 треков</span>
+    </section>
+    <div id="trackList" class="track-list" aria-live="polite"></div>
+
+    <section id="emptyState" class="empty" hidden>
+      <div class="empty-mark">×</div>
+      <h3>Музыка скоро появится</h3>
+      <p>Каталог OMUTE.MIXX готовится к запуску.</p>
+    </section>
+  </main>
+
+  <section id="player" class="player" hidden aria-label="Музыкальный плеер">
+    <div class="player-meta">
+      <img id="playerCover" src="./icons/cover-placeholder.svg" alt="" class="player-cover">
+      <div class="player-text"><strong id="playerTitle">Название песни</strong><span id="playerArtist">P. YARENKOV</span></div>
+      <button id="favoriteBtn" class="icon-button heart" aria-label="Добавить в избранное">♡</button>
+      <button id="downloadBtn" class="icon-button" aria-label="Скачать песню">↓</button>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+    <input id="seek" class="seek" type="range" min="0" max="1000" value="0" aria-label="Позиция воспроизведения">
+    <div class="time-row"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+    <div class="controls">
+      <button id="prevBtn" class="control" aria-label="Предыдущая песня">|◀</button>
+      <button id="playBtn" class="play" aria-label="Воспроизвести">▶</button>
+      <button id="nextBtn" class="control" aria-label="Следующая песня">▶|</button>
+    </div>
+    <p id="playerStatus" class="player-status">Выберите песню</p>
+  </section>
+
+  <footer><span>OMUTE.MI<span class="red">XX</span></span><small>© P. YARENKOV</small></footer>
+  <script src="./app.js"></script>
+</body>
+</html>
