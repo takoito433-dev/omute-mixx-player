@@ -13,7 +13,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#" aria-label="OMUTE.MIXX">
-      <span>OMUTE.MI<span class="red">X</span><span class="red">X</span></span>
+      <span>OMUTE.MI<span class="white-x">X</span><span class="red">X</span></span>
       <i></i><small>P. YARENKOV</small>
     </a>
     <button id="installBtn" class="icon-button" hidden aria-label="Установить приложение">＋</button>
@@ -31,16 +31,21 @@
       <input id="search" type="search" placeholder="Найти песню или исполнителя" autocomplete="off">
     </section>
 
+    <nav class="library-tabs" aria-label="Фильтр каталога">
+      <button id="filterAll" class="tab active" type="button" aria-pressed="true">Все песни</button>
+      <button id="filterFavorites" class="tab" type="button" aria-pressed="false">♡ Избранное</button>
+    </nav>
+
     <section class="section-head">
-      <div><p class="eyebrow">LIBRARY</p><h2>Все песни</h2></div>
+      <div><p class="eyebrow">LIBRARY</p><h2 id="listHeading">Все песни</h2></div>
       <span id="trackCount" class="count">0 треков</span>
     </section>
     <div id="trackList" class="track-list" aria-live="polite"></div>
 
     <section id="emptyState" class="empty" hidden>
       <div class="empty-mark">×</div>
-      <h3>Музыка скоро появится</h3>
-      <p>Каталог OMUTE.MIXX готовится к запуску.</p>
+      <h3 id="emptyTitle">Музыка скоро появится</h3>
+      <p id="emptyMessage">Каталог OMUTE.MIXX готовится к запуску.</p>
     </section>
   </main>
 
@@ -62,7 +67,7 @@
     <p id="playerStatus" class="player-status">Выберите песню</p>
   </section>
 
-  <footer><span>OMUTE.MI<span class="red">XX</span></span><small>© P. YARENKOV</small></footer>
+  <footer><span>OMUTE.MI<span class="white-x">X</span><span class="red">X</span></span><small>© P. YARENKOV</small></footer>
   <script src="./app.js"></script>
 </body>
 </html>
