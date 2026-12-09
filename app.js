@@ -195,7 +195,24 @@ audio.addEventListener("pause", () => {
   if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "paused";
 });
 audio.addEventListener("ended", nextTrack);
-audio.addEventListener("error", () => setStatus("Ошибка загрузки аудио. Возможно, Mail не отдаёт прямой поток."));
+audio.addEventListener("error", () => {
+  const err = audio.error;
+  const code = err ? err.code : "unknown";
+  const messages = {
+    1: "Загрузка аудио отменена (MEDIA_ERR_ABORTED).",
+    2: "Сетевая ошибка при получении MP3 (MEDIA_ERR_NETWORK).",
+    3: "Формат или кодирование аудио не поддерживается (MEDIA_ERR_DECODE).",
+    4: "Браузер не распознал аудиофайл или источник недоступен (MEDIA_ERR_SRC_NOT_SUPPORTED)."
+  };
+  setStatus((messages[code] || "Неизвестная ошибка аудио") + " Код: " + code + ". Ссылка получена, проверяем совместимость потока.");
+  console.warn("OMUTE audio diagnostic", {
+    code,
+    message: err?.message || "",
+    currentSrc: audio.currentSrc,
+    networkState: audio.networkState,
+    readyState: audio.readyState
+  });
+});
 window.addEventListener("beforeinstallprompt", event => {
   event.preventDefault();
   deferredInstall = event;
