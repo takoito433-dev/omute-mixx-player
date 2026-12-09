@@ -1,4 +1,4 @@
-name: Refresh Mail audio links
+name: Refresh Mail audio links and publish player
 
 on:
   workflow_dispatch:
@@ -8,20 +8,28 @@ on:
       - "catalog.json"
       - "scripts/refresh_mail_links.py"
       - ".github/workflows/refresh-mail-links.yml"
+      - "index.html"
+      - "app.js"
+      - "styles.css"
   schedule:
     - cron: "11 */6 * * *"
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
-  group: refresh-mail-audio
+  group: omute-player-publish
   cancel-in-progress: false
 
 jobs:
-  refresh:
+  publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -30,8 +38,11 @@ jobs:
         with:
           python-version: "3.12"
       - name: Resolve and verify Mail stream URLs
+        id: resolve
+        continue-on-error: true
         run: python scripts/refresh_mail_links.py
       - name: Save refreshed catalog
+        if: steps.resolve.outcome == 'success'
         run: |
           if git diff --quiet -- catalog.json; then
             echo "No catalog changes."
@@ -42,3 +53,12 @@ jobs:
           git add catalog.json
           git commit -m "Refresh Mail Cloud audio links"
           git push
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload player site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy player to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
