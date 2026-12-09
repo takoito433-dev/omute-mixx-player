@@ -1,0 +1,44 @@
+name: Refresh Mail audio links
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "catalog.json"
+      - "scripts/refresh_mail_links.py"
+      - ".github/workflows/refresh-mail-links.yml"
+  schedule:
+    - cron: "11 */6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-mail-audio
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Resolve and verify Mail stream URLs
+        run: python scripts/refresh_mail_links.py
+      - name: Save refreshed catalog
+        run: |
+          if git diff --quiet -- catalog.json; then
+            echo "No catalog changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json
+          git commit -m "Refresh Mail Cloud audio links"
+          git push
