@@ -4,7 +4,8 @@
       "id": "blagodaryu",
       "title": "Благодарю",
       "artist": "P. YARENKOV",
-      "audio": "PASTE_DIRECT_MP3_URL_HERE",
+      "mailPublic": "https://cloud.mail.ru/public/16Fs/1M47aPu3d",
+      "audio": "",
       "cover": "./icons/cover-placeholder.svg"
     }
   ]
