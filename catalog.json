@@ -1,0 +1,11 @@
+{
+  "tracks": [
+    {
+      "id": "blagodaryu",
+      "title": "Благодарю",
+      "artist": "P. YARENKOV",
+      "audio": "PASTE_DIRECT_MP3_URL_HERE",
+      "cover": "./icons/cover-placeholder.svg"
+    }
+  ]
+}
