@@ -133,8 +133,17 @@ async function playTrack(index) {
     await audio.play();
     setStatus("");
   } catch (error) {
-    setStatus("Не удалось воспроизвести. Проверьте прямую ссылку на MP3.");
-    console.warn(error);
+    const mediaCode = audio.error ? audio.error.code : "нет";
+    const details = error && error.message ? error.message : String(error);
+    setStatus("Ошибка запуска: " + details + ". Код аудио: " + mediaCode + ".");
+    console.warn("OMUTE play() rejected", {
+      name: error && error.name,
+      message: details,
+      mediaCode,
+      currentSrc: audio.currentSrc,
+      networkState: audio.networkState,
+      readyState: audio.readyState
+    });
   }
 }
 function nextTrack() {
